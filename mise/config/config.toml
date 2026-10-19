@@ -9,6 +9,7 @@ node = "22"
 skaffold = "latest"
 
 [settings]
+disable_backends = ["asdf"]
 # Enable tools to read the version files used by other version managers:
 # - .nvmrc used in node's nvm
 idiomatic_version_file_enable_tools = ["node"]
@@ -16,10 +17,6 @@ idiomatic_version_file_enable_tools = ["node"]
 # Configure `mise install` to always keep the downloaded archive
 always_keep_download = false # deleted after install by default
 always_keep_install = false  # deleted on failure by default
-
-# Configure how frequently (in minutes) to fetch updated plugin repository
-# changes. This is updated whenever a new runtime is installed.
-plugin_autoupdate_last_check_duration = '1 week' # set to 0 to disable updates
 
 verbose = false      # Set to true to see full installation output, see `MISE_VERBOSE`
 http_timeout = "30s" # Set the timeout for http requests as duration string, see `MISE_HTTP_TIMEOUT`
