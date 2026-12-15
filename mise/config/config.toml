@@ -15,8 +15,7 @@ disable_backends = ["asdf"]
 idiomatic_version_file_enable_tools = ["node"]
 
 # Configure `mise install` to always keep the downloaded archive
-always_keep_download = false # deleted after install by default
-always_keep_install = false  # deleted on failure by default
+always_keep_install = false # deleted on failure by default
 
 verbose = false      # Set to true to see full installation output, see `MISE_VERBOSE`
 http_timeout = "30s" # Set the timeout for http requests as duration string, see `MISE_HTTP_TIMEOUT`
