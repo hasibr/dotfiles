@@ -10,10 +10,6 @@
 	path = zsh/config/oh-my-zsh/custom/plugins/zsh-syntax-highlighting
 	url = https://github.com/zsh-users/zsh-syntax-highlighting.git
 	shallow = true
-[submodule "zsh/config/oh-my-zsh/custom/themes/powerlevel10k"]
-	path = zsh/config/oh-my-zsh/custom/themes/powerlevel10k
-	url = https://github.com/romkatv/powerlevel10k.git
-	shallow = true
 [submodule "nvim/config"]
 	path = nvim/config
 	url = https://github.com/hasibr/nvchad-starter.git

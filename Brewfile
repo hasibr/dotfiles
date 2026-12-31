@@ -17,6 +17,7 @@ brew "lazygit"      # Git TUI
 brew "lf"           # Terminal file manager
 brew "mise"         # Runtime / dev tool version manager
 brew "neovim"
+brew "starship"     # Shell prompt
 brew "tmux"
 
 # ---------------------------------------------------------------------------

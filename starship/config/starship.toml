@@ -1,0 +1,129 @@
+# Starship prompt (https://starship.rs/config/)
+#
+# Linked to ~/.config/starship.toml. Changes apply at the next prompt.
+# Preview a module: `starship module <name>`; profile: `starship timings`.
+#
+# Layout (one line, lean):
+#   left:  directory  git branch + status  ❯
+#   right: exit code, command duration, background jobs, and context that only
+#          shows when relevant (virtualenv/conda, AWS profile, kube context in
+#          k8s projects, user@host over ssh)
+#
+# Colors are the terminal's ANSI colors, so they follow the terminal theme
+# (catppuccin in Ghostty).
+
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = false
+
+# Only the modules listed here are shown (e.g. no language versions).
+format = "$directory$git_branch$git_state$git_status$character"
+right_format = """
+$status\
+$cmd_duration\
+$jobs\
+$python\
+$conda\
+$aws\
+$kubernetes\
+$terraform\
+$username\
+$hostname"""
+
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](green)"
+
+[directory]
+style = "bold blue"
+truncation_length = 4
+truncate_to_repo = false
+# Shorten parent folders to their first letters, like ~/d/n/config
+fish_style_pwd_dir_length = 1
+read_only = " 󰌾"
+
+[git_branch]
+format = "[$branch(:$remote_branch)]($style) "
+style = "green"
+
+[git_state]
+format = '[\($state( $progress_current/$progress_total)\)]($style) '
+style = "yellow"
+
+[git_status]
+# Counts, e.g. "!2 ?1 ⇡3"
+# Each symbol ends with a space, which separates it from the next one / ❯
+format = "([$conflicted$stashed$deleted$renamed$modified$staged$untracked$ahead_behind]($style))"
+style = "yellow"
+conflicted = "~${count} "
+stashed = "*${count} "
+deleted = "-${count} "
+renamed = "»${count} "
+modified = "!${count} "
+staged = "+${count} "
+untracked = "?${count} "
+ahead = "⇡${count} "
+behind = "⇣${count} "
+diverged = "⇡${ahead_count}⇣${behind_count} "
+
+[status]
+disabled = false
+format = "[✘$status]($style) "
+style = "red"
+
+[cmd_duration]
+min_time = 3_000
+format = "[$duration]($style) "
+style = "yellow"
+
+[jobs]
+format = "[$symbol$number]($style) "
+symbol = "⚙"
+style = "green"
+
+[python]
+# Only the active virtualenv, not the Python version
+format = '[(\($virtualenv\) )]($style)'
+style = "yellow"
+detect_extensions = []
+detect_files = []
+
+[conda]
+format = "[$symbol$environment]($style) "
+symbol = " "
+style = "green"
+ignore_base = true
+
+[aws]
+# Shown when AWS_PROFILE is set (e.g. by awsp)
+format = "[$symbol$profile]($style) "
+symbol = " "
+style = "yellow"
+# Show the profile even when its credentials are missing or expired
+force_display = true
+
+[kubernetes]
+disabled = false
+format = "[$symbol$context( \\($namespace\\))]($style) "
+symbol = "󱃾 "
+style = "cyan"
+# Only in Kubernetes projects
+detect_files = ["skaffold.yaml", "kustomization.yaml", "Chart.yaml", "helmfile.yaml"]
+detect_folders = ["k8s", "kubernetes", "helm"]
+
+[terraform]
+# Workspace only, in Terraform folders
+format = "[$symbol$workspace]($style) "
+symbol = "󱁢 "
+style = "magenta"
+
+[username]
+# Only over ssh or as root
+format = "[$user]($style)@"
+style_user = "white"
+style_root = "red"
+
+[hostname]
+format = "[$hostname]($style) "
+style = "white"

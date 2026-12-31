@@ -1,16 +1,9 @@
 # ---------- zsh configuration ----------
 
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 # Path to oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
-# Set name of the theme to load
-ZSH_THEME="powerlevel10k/powerlevel10k"
+# No oh-my-zsh theme: the prompt is Starship (initialized at the end of this file)
+ZSH_THEME=""
 
 source_if_exists () {
     if test -r "$1"; then
@@ -109,5 +102,9 @@ fi
 unset __mamba_setup
 # <<< mamba initialize <<<
 
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+# ----- Prompt
+# Starship (https://starship.rs). Config: starship/config/starship.toml,
+# linked to ~/.config/starship.toml. Keep this last so nothing overrides it.
+if (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
+fi
