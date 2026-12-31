@@ -1359,7 +1359,7 @@ local settings: OmniWMSettings = {
         showLayout = false,
         showStateBadges = true,
         showWorkspaceName = false,
-        useWorkspaceId = false,
+        useWorkspaceId = true,
     },
     statusMenu = {
         hiddenControls = {},
