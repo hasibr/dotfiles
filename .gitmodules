@@ -1,7 +1,3 @@
-[submodule "alacritty/config/themes/catppuccin"]
-	path = alacritty/config/themes/catppuccin
-	url = https://github.com/catppuccin/alacritty.git
-	shallow = true
 [submodule "tmux/config/plugins/tpm"]
 	path = tmux/config/plugins/tpm
 	url = https://github.com/tmux-plugins/tpm
