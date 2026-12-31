@@ -73,7 +73,6 @@ alias gp="git push -u 2>&1 | tee >(cat) | grep \"pull/new\" | awk '{print \$2}' 
 alias gpf='git push --force-with-lease'
 
 alias gg='git branch | fzf | xargs git checkout'
-alias gup='git branch --set-upstream-to=origin/$(git-current-branch) $(git-current-branch)'
 
 alias gnext='git log --ancestry-path --format=%H HEAD..$(git_main_branch) | tail -1 | xargs git checkout'
 alias gprev='git checkout HEAD^'

@@ -10,12 +10,16 @@ similar experience across any machine.
 
 - [Organization](#organization)
   - [install folder](#install-folder)
+  - [Brewfile and mise](#brewfile-and-mise)
   - [dotfile / tool folders](#dotfile--tool-folders)
 - [Installation](#installation)
+- [Update](#update)
+  - [Update Git Submodules and Push to Remote](#update-git-submodules-and-push-to-remote)
+  - [Pull Latest Dotfiles from Remote](#pull-latest-dotfiles-from-remote)
+  - [Update Neovim Configuration](#update-neovim-configuration)
 - [Footnotes](#footnotes)
   - [Local ZSH Config](#local-zsh-config)
   - [Local Git Config](#local-git-config)
-  - [Updating Submodules](#updating-submodules)
 
 ## Organization
 
