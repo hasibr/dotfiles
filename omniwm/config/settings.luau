@@ -106,7 +106,7 @@ local settings: OmniWMSettings = {
             green = 1,
             red = 0.08458520228437894,
         },
-        enabled = true,
+        enabled = false,
         inactiveWindowDimming = {
             direction = "dark",
             enabled = false,
@@ -1321,12 +1321,12 @@ local settings: OmniWMSettings = {
         zoom = 1,
     },
     quakeTerminal = {
-        animationDuration = 0.1,
+        animationDuration = 0,
         autoHide = false,
         backgroundBlurRadius = 0,
         backgroundEffect = "standardBlur",
         enabled = true,
-        heightPercent = 50,
+        heightPercent = 100,
         monitorMode = "focusedWindow",
         opacity = 1,
         position = "top",
@@ -1351,7 +1351,7 @@ local settings: OmniWMSettings = {
         widgets = {},
     },
     statusBar = {
-        enabled = true,
+        enabled = false,
         pillStyle = true,
         showAllMonitors = false,
         showAppNames = false,
