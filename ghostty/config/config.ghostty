@@ -35,9 +35,12 @@ cursor-style = block
 # ---------------------------------------------------------------------------
 # Environment / shell
 # ---------------------------------------------------------------------------
-# $TERM for child processes. Ghostty defaults to `xterm-ghostty`, which may not
-# be available on remote hosts (ssh), so use the widely supported value.
-term = xterm-256color
+# Keep the default $TERM (`xterm-ghostty`). Remote hosts don't know it, so when
+# you ssh from a Ghostty shell:
+# - ssh-terminfo: installs Ghostty's terminfo on the host (once, cached locally)
+# - ssh-env: falls back to TERM=xterm-256color if that install fails
+# Features not listed keep their defaults.
+shell-integration-features = ssh-terminfo,ssh-env
 
 # On macOS, Ghostty already launches the shell via `login`, so no explicit
 # `command` is needed.
