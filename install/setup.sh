@@ -30,7 +30,6 @@ main() {
 
   source "$DOTFILES/install/utils.sh"
   source "$DOTFILES/install/setup_prerequisites.sh"
-  source "$DOTFILES/install/setup_fonts.sh"
   source "$DOTFILES/install/setup_apps.sh"
   source "$DOTFILES/install/setup_dotfiles.sh"
   source "$DOTFILES/install/setup_post.sh"
@@ -39,11 +38,11 @@ main() {
   install_all_prerequisities
   success "Prerequisites installed"
 
-  info "Installing fonts"
-  install_fonts
-  success "Fonts installed"
+  info "Installing Homebrew packages, fonts and applications (Brewfile)"
+  install_brew_packages
+  success "Homebrew packages installed"
 
-  info "Installing tools configured in root directory"
+  info "Running install scripts for tools configured in root directory"
   install_tools_in_root_directory
   success "Tools installed"
 
@@ -51,13 +50,9 @@ main() {
   setup_dotfiles
   success "Configurations (dotfiles) are set up"
 
-  info "Installing other tools"
-  install_other_tools
-  success "Tools installed"
-
-  info "Installing other applications"
-  install_other_apps
-  success "Applications installed"
+  info "Installing tools with mise (mise/config/config.toml)"
+  install_mise_tools
+  success "mise tools installed"
 
   info "Running post-setup for tools configured in root directory"
   run_post_setup_for_tools_in_root_directory

@@ -1,12 +1,23 @@
+# Tools installed by `mise install` (run by ./install/setup.sh) and activated
+# globally. For a list of versions, the first one is the default and the rest
+# are installed so projects can select them.
 [tools]
-dotnet-core = "8"
-go-sdk = "1.26"
+dotnet = ["8", "6", "10"]
+go = "1.26"
 java = "temurin-17"
 kubectl = "1.35"
 kustomize = "latest"
 maven = "latest"
 node = "22"
 skaffold = "latest"
+
+# AWS profile switcher (https://github.com/johnnyopao/awsp), used by the awsp alias
+"npm:awsp" = "latest"
+
+# Go formatters
+gofumpt = "latest"                                         # Stricter gofmt
+golines = "latest"                                         # Shortens long lines
+"go:github.com/incu6us/goimports-reviser/v3" = "latest"    # Sorts imports
 
 [settings]
 disable_backends = ["asdf"]

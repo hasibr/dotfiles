@@ -25,10 +25,12 @@ dotfiles/
 ├── tool/
 │   ├── config/
 │   │   └── **
-│   ├── install.sh
-│   └── links.prop
+│   ├── install.sh      (optional)
+│   ├── links.prop
+│   └── post_setup.sh   (optional)
 ├── install/
 │   └── setup.sh
+├── Brewfile
 ├── .gitignore
 ├── .gitmodules
 └── README.md
@@ -37,21 +39,31 @@ dotfiles/
 ### install folder
 The `install` directory contains a `setup.sh` and supporting shell scripts to set up a system for development with specific tools / applications.
 
+### Brewfile and mise
+Packages, fonts and applications installed with Homebrew are listed in the
+[`Brewfile`](Brewfile). Language runtimes and dev tools (node, go, dotnet,
+java, kubectl, Go formatters, npm CLIs, ...) are listed in the mise config,
+[`mise/config/config.toml`](mise/config/config.toml). To add a tool, add it to
+one of these files rather than writing an install script.
+
 ### dotfile / tool folders
 Each "dotfile", or tool and its configuration, is contained in its own folder inside the root directory (shown above as `tool`). To be configured on the system by the setup script, each dotfile folder should have:
 
 | File | Description |
 |---|---|
 | `config/**` | All the files (can be in subdirectories) that make up the configuration for the tool. |
-| `install.sh` | Shell script to install the tool on the system. |
+| `install.sh` | Optional. Shell script for install steps the Brewfile and mise cannot do (e.g. setting up oh-my-zsh). |
 | `links.prop` | Property file for creating symbolic links for configs. Each line should contain a single key-value pair in the form `SOURCE_PATH=DESTINATION_PATH`. Typically the `SOURCE_PATH` would be the path to the configuration file or directory in this directory, and the `DESTINATION_PATH` would be the path on the system where the configuration for that tool would normally live. This way, configuration can be managed from this repository and tracked in source control.  |
 | `post_setup.sh` | Optional. Shell script to run any post-configuration steps for the tool. This is run after the install script for the tool and the creation of its symlinks. |
 
-On setup, each dotfile is configured as follows:
+On setup, `install/setup.sh` runs these steps in order:
 
-1. If it exists, the `install.sh` script is run to install the tool.
-2. If it exists, symbolic links are created between the source and destination paths enumerated in the `links.prop` file.
-3. If it exists, the `post_setup.sh` script is run to perform post-installation steps.
+1. Installs Homebrew, then everything in the `Brewfile`.
+2. Runs each tool folder's `install.sh`, if it has one.
+3. Creates the symbolic links listed in each tool folder's `links.prop`.
+4. Installs the tools in the mise config with `mise install`.
+5. Runs each tool folder's `post_setup.sh`, if it has one.
+6. On macOS, applies system settings (`install/setup_system_macos.sh`).
 
 ## Installation
 
