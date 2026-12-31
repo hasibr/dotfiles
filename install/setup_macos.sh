@@ -136,6 +136,44 @@ unhide_folder() {
   fi
 }
 
+hotkeys_plist="$HOME/Library/Preferences/com.apple.symbolichotkeys.plist"
+reload_hotkeys=false
+
+#######################################
+# Disables a keyboard shortcut from System Settings > Keyboard > Keyboard
+# Shortcuts, keeping its key assignment so it can be turned back on there.
+# Arguments:
+#   Shortcut ID (key in AppleSymbolicHotKeys, e.g. 118 = Switch to Desktop 1).
+#   Description, for output.
+#   Default character code, key code and modifiers, used if the shortcut has
+#   never been changed on this Mac (no entry yet).
+#######################################
+disable_hotkey() {
+  local id=$1 name=$2 char=$3 keycode=$4 mods=$5
+  local entry=":AppleSymbolicHotKeys:$id"
+  local enabled p
+  enabled=$(/usr/libexec/PlistBuddy -c "Print $entry:enabled" "$hotkeys_plist" 2>/dev/null)
+  [[ "$enabled" == false ]] && return
+  if $dry_run; then
+    printf "  would disable shortcut: %s\n" "$name"
+    changed=$((changed + 1))
+    return
+  fi
+  # Keep the current key assignment, if there is one
+  p=$(/usr/libexec/PlistBuddy -c "Print $entry:value:parameters:0" "$hotkeys_plist" 2>/dev/null) && char=$p
+  p=$(/usr/libexec/PlistBuddy -c "Print $entry:value:parameters:1" "$hotkeys_plist" 2>/dev/null) && keycode=$p
+  p=$(/usr/libexec/PlistBuddy -c "Print $entry:value:parameters:2" "$hotkeys_plist" 2>/dev/null) && mods=$p
+  if defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add "$id" \
+    "<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>$char</integer><integer>$keycode</integer><integer>$mods</integer></array><key>type</key><string>standard</string></dict></dict>"; then
+    printf "  disabled shortcut: %s\n" "$name"
+    changed=$((changed + 1))
+    reload_hotkeys=true
+  else
+    printf "  WARNING: could not disable shortcut: %s\n" "$name" >&2
+    failed=$((failed + 1))
+  fi
+}
+
 # Quit System Settings if it's open, so it doesn't overwrite these settings.
 if ! $dry_run && pgrep -xq "System Settings"; then
   osascript -e 'quit app "System Settings"'
@@ -223,6 +261,12 @@ set_default com.apple.dock launchanim bool false Dock
 # Faster Mission Control animation; don't group windows by app
 set_default com.apple.dock expose-animation-duration float 0.1 Dock
 set_default com.apple.dock expose-group-by-app bool false Dock
+# Turn off "Switch to Desktop 1-9": OmniWM uses Option + 1-9 to switch its own
+# workspaces. Shortcut IDs 118-126; defaults are Control + 1-9.
+desktop_keycodes=(18 19 20 21 23 22 26 28 25) # Key codes for 1-9
+for n in {1..9}; do
+  disable_hotkey $((117 + n)) "Switch to Desktop $n" $((48 + n)) "${desktop_keycodes[n - 1]}" 262144
+done
 
 # ----- Activity Monitor ----------------------------------------------------
 set_default com.apple.ActivityMonitor OpenMainWindow bool true
@@ -239,6 +283,10 @@ for app in "${restart_apps[@]}"; do
   printf "Restarting %s to apply its settings\n" "$app"
   killall "$app" &>/dev/null
 done
+if $reload_hotkeys; then
+  # Apply keyboard shortcut changes without logging out
+  /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+fi
 
 if ((changed == 0 && failed == 0)); then
   printf "macOS settings already up to date.\n"
