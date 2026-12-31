@@ -12,7 +12,7 @@ node = "22"
 skaffold = "latest"
 
 # AWS profile switcher (https://github.com/johnnyopao/awsp), used by the awsp alias
-"npm:awsp" = "latest"
+"npm:awsp" = { version = "latest", allow_low_downloads = true }
 
 # Go formatters
 gofumpt = "latest"                                         # Stricter gofmt
