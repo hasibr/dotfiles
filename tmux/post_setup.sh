@@ -5,8 +5,7 @@ DOTFILES=$(pwd -P)
 
 install_tpm_plugins() {
   local tpm_install_plugins_bin_path="$DOTFILES/tmux/config/plugins/tpm/bin/install_plugins"
-  chmod +x "$tpm_install_plugins_bin_path"
-  "$tpm_install_plugins_bin_path"
+  bash "$tpm_install_plugins_bin_path"
 }
 
 main() {

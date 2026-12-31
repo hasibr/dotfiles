@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/../install/utils.sh"
 # Install k9s cli
 brew_install "derailed/k9s/k9s"

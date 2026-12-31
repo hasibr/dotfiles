@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/../install/utils.sh"
 
 # Install zsh
@@ -15,7 +16,9 @@ fi
 oh_my_zsh_dir="$HOME/.oh-my-zsh"
 if ! directory_exists "$oh_my_zsh_dir"; then
   printf "Installing oh-my-zsh\n"
-  sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+  # --unattended: do not start zsh or change the shell (that would stop this script)
+  # --keep-zshrc: leave ~/.zshrc alone so setup_dotfiles can link ours
+  sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
 else
   printf "oh-my-zsh is already installed at %s\n" "$oh_my_zsh_dir"
 fi

@@ -32,9 +32,7 @@ install_tools_in_root_directory() {
     fi
 
     printf "Installing %s\n" "$folder_name"
-    # Make install script executable and run
-    chmod +x "$app_install_file_path"
-    "$app_install_file_path"
+    bash "$app_install_file_path"
   done < <(find -H "$DOTFILES" -maxdepth 2 -name "$install_script")
 }
 
@@ -193,6 +191,10 @@ install_other_tools() {
   mise_install "kustomize" true
   mise_install "skaffold" true
   #  mise_install_global "terraform" true
+
+  # Put the mise-installed tools (node/npm, go) on PATH for the rest of this
+  # script; `mise use --global` alone does not change this shell's PATH.
+  eval "$(mise activate bash --shims)"
 
   # Install awsp (AWS profile switcher) tool: https://github.com/johnnyopao/awsp
   install_npm_package_globally "awsp"

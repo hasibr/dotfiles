@@ -3,13 +3,13 @@
 # Contains function to install prerequisites for environment setup.
 
 #######################################
-# Install Homebrew package manager and Homebrew Cask.
+# Install Homebrew package manager (Homebrew Cask is built in).
 # Arguments:
 #   None
 # Returns:
-#   0 if Homebrew and Homebrew Cask was installed successfully, non-zero on error.
+#   0 if Homebrew was installed successfully, non-zero on error.
 #######################################
-install_homebrew_and_cask() {
+install_homebrew() {
   # If Homebrew package manager is not installed, install it. Otherwise update Homebrew itself.
   if which brew >/dev/null 2>&1; then
     printf "Homebrew is already installed. Updating Homebrew.\n"
@@ -17,21 +17,10 @@ install_homebrew_and_cask() {
   else
     printf "Installing Homebrew package manager.\n"
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
-    # Add brew to PATH
-    (
-      echo
-      echo 'eval "$(/opt/homebrew/bin/brew shellenv)"'
-    ) >>$HOME/.zprofile
-    # Reload shell to have brew in PATH
-    source ~/.zshrc
+    # Add brew to PATH for the rest of this script. ~/.zprofile (zsh/config/profile.zsh)
+    # does the same for new shells once the dotfiles are linked.
     eval "$(/opt/homebrew/bin/brew shellenv)"
     printf "Installed Homebrew.\n"
-  fi
-
-  # Install Homebrew cask if it is not installed.
-  if [[! brew info cask ]] >/dev/null 2>&1; then
-    printf "Installing Homebrew cask.\n"
-    brew install cask
   fi
 }
 
@@ -43,5 +32,5 @@ install_homebrew_and_cask() {
 #   0 if all prerequisites were installed successfully, non-zero on error.
 #######################################
 install_all_prerequisities() {
-  install_homebrew_and_cask
+  install_homebrew
 }
