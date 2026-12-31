@@ -13,10 +13,14 @@ similar experience across any machine.
   - [Brewfile and mise](#brewfile-and-mise)
   - [dotfile / tool folders](#dotfile--tool-folders)
 - [Installation](#installation)
+  - [Prerequisites](#prerequisites)
+  - [First-time Setup](#first-time-setup)
 - [Update](#update)
-  - [Update Git Submodules and Push to Remote](#update-git-submodules-and-push-to-remote)
-  - [Pull Latest Dotfiles from Remote](#pull-latest-dotfiles-from-remote)
-  - [Update Neovim Configuration](#update-neovim-configuration)
+  - [Pull Changes Made on Another Machine](#pull-changes-made-on-another-machine)
+  - [Clean Up Removed Tools](#clean-up-removed-tools)
+  - [Update Git Submodules to the Latest Versions](#update-git-submodules-to-the-latest-versions)
+  - [Change the Neovim Configuration](#change-the-neovim-configuration)
+  - [Reset Neovim Plugins](#reset-neovim-plugins)
 - [Footnotes](#footnotes)
   - [Local ZSH Config](#local-zsh-config)
   - [Local Git Config](#local-git-config)
@@ -72,33 +76,100 @@ On setup, `install/setup.sh` runs these steps in order:
 
 ## Installation
 
-1. Clone this repository.
+### Prerequisites
+
+- **Git:** a new Mac has no `git` until the Xcode Command Line Tools are
+  installed:
 
     ```sh
-    git clone git@github.com:hasibr/dotfiles.git $HOME/dotfiles \
-      && cd $HOME/dotfiles
+    xcode-select --install
     ```
 
-2. Pull in the latest submodules defined in the repository.
+- **GitHub SSH key:** cloning over SSH needs an SSH key added to your GitHub
+  account. Alternatively, clone over HTTPS
+  (`https://github.com/hasibr/dotfiles.git`).
+
+### First-time Setup
+
+1. Clone this repository, with its submodules, to `~/dotfiles` (other configs,
+   such as tmux-sessionx, expect it there).
 
     ```sh
-    git submodule update --init --recursive
+    git clone --recurse-submodules git@github.com:hasibr/dotfiles.git ~/dotfiles \
+      && cd ~/dotfiles
     ```
 
-    The `--init` flag initializes any new submodules that might have been added, and the `--recursive` flag ensures that nested submodules are also updated.
-
-3. Run the setup script.
+2. Run the setup script.
 
     ```sh
-    chmod +x ./install/setup.sh
     ./install/setup.sh
     ```
 
+    The script is interactive:
+    - Homebrew and the macOS settings ask for your password.
+    - If a config file already exists where a symlink should go, it asks
+      whether to overwrite, back up or skip it.
+
+    It is safe to re-run: installed tools, existing symlinks and macOS
+    settings that already match are skipped.
+
+3. Finish up:
+    - Open a new terminal window so the new shell config, Ghostty config and
+      tools are loaded.
+    - Set this machine's default Git email (see
+      [Local Git Config](#local-git-config)).
+    - Start `nvim` once to let it install its plugins.
+
 ## Update
 
-### Update Git Submodules and Push to Remote
+### Pull Changes Made on Another Machine
 
-After the first time setup, you can update the Git submodules to the latest versions by running:
+```sh
+cd ~/dotfiles \
+  && git pull \
+  && git submodule update --init --recursive
+```
+
+`--init` clones any submodules added since the last pull (without it, their
+folders stay empty and the symlinks to them are broken).
+
+Then, depending on what changed:
+
+| Changed | What to run |
+|---|---|
+| Config files | Nothing: they are symlinked, so the change is already in place. Reload the app if it's running (open a new shell; tmux `<prefix> R`; Ghostty `⌘ ⇧ ,`). |
+| `Brewfile` | `brew bundle --file=Brewfile` |
+| `mise/config/config.toml` | `mise install` |
+| A `links.prop` (new symlink) or `install.sh` | `./install/setup.sh` |
+| `install/setup_macos.sh` | `./install/setup_macos.sh` (add `--dry-run` to preview) |
+
+When unsure, re-run `./install/setup.sh`; it only does what's missing.
+
+### Clean Up Removed Tools
+
+Setup adds things but never removes them. When a tool or config is removed
+from this repository:
+
+- List Homebrew packages that are installed but not in the `Brewfile` (add
+  `--force` to uninstall them):
+
+    ```sh
+    brew bundle cleanup --file=Brewfile
+    ```
+
+- List broken symlinks left behind by removed configs, then delete them:
+
+    ```sh
+    find ~ ~/.config -maxdepth 2 -type l ! -exec test -e {} \; -print
+    ```
+
+- A removed submodule's folder can be left behind. If `git status` shows it as
+  untracked, delete the folder.
+
+### Update Git Submodules to the Latest Versions
+
+To update the submodules (plugins, themes, Neovim config) to the latest commit
+of their own repositories:
 
 ```sh
 git submodule update --recursive --remote
@@ -106,19 +177,23 @@ git submodule update --recursive --remote
 
 Then stage, commit, and push the submodule changes to this repository.
 
-### Pull Latest Dotfiles from Remote
+### Change the Neovim Configuration
 
-To pull the latest changes to this repository and sync the local Git submodules with those in the
-remote Dotfiles repository:
+The Neovim config (`nvim/config`) is a submodule pointing to its own
+repository. To change it:
 
-```sh
-git pull --rebase && \
-  git submodule update --recursive
-```
+1. Commit and push the change inside `nvim/config`.
+2. In this repository, commit the updated `nvim/config` submodule pointer and
+   push.
 
-### Update Neovim Configuration
+`lazy-lock.json` changes whenever plugins update, so `nvim/config` often shows
+as modified in `git status`. Commit it inside `nvim/config` to pin the plugin
+versions, or discard it with `git -C nvim/config checkout lazy-lock.json`.
 
-If Neovim configuration is changed, this may sometimes require a reinstall of the packages to ensure expected behaviour. To have all the packages reinstalled on Neovim startup, clear the Neovim local caches and start Neovim again:
+### Reset Neovim Plugins
+
+If a Neovim config change leaves plugins in a broken state, clear Neovim's
+local data and caches; the plugins are reinstalled on the next start:
 
 ```sh
 rm -rf ~/.local/share/nvim \
