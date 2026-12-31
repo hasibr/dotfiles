@@ -144,19 +144,6 @@ fi
 printf "Applying macOS settings\n"
 
 # ----- General -------------------------------------------------------------
-# Mute the startup chime (Apple Silicon and recent Intel Macs)
-if [[ "$(nvram StartupMute 2>/dev/null | cut -f2)" != "%01" ]]; then
-  if $dry_run; then
-    printf "  would mute startup chime\n"
-    changed=$((changed + 1))
-  elif sudo nvram StartupMute=%01; then
-    printf "  muted startup chime\n"
-    changed=$((changed + 1))
-  else
-    printf "  WARNING: could not mute startup chime\n" >&2
-    failed=$((failed + 1))
-  fi
-fi
 # Medium sidebar icons
 set_default NSGlobalDomain NSTableViewDefaultSizeMode int 2
 # Save new documents to disk, not iCloud
