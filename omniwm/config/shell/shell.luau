@@ -11,7 +11,6 @@ return {
                 "scratchpads",
             },
             trailing = {
-                "media",
                 "notifications",
                 "volume",
                 "wifi",
