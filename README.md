@@ -64,7 +64,7 @@ On setup, `install/setup.sh` runs these steps in order:
 3. Creates the symbolic links listed in each tool folder's `links.prop`.
 4. Installs the tools in the mise config with `mise install`.
 5. Runs each tool folder's `post_setup.sh`, if it has one.
-6. On macOS, applies system settings (`install/setup_system_macos.sh`).
+6. On macOS, applies system settings (`install/setup_macos.sh`). This script is safe to re-run on its own, and `--dry-run` shows what it would change.
 
 ## Installation
 

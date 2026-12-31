@@ -60,11 +60,12 @@ main() {
 
   info "Configuring system"
   if [ "$(uname)" == "Darwin" ]; then
-    source "$(dirname "${BASH_SOURCE[0]}")/setup_system_macos.sh"
+    # Run (not source) so a failing setting can't stop setup. Safe to re-run.
+    bash "$DOTFILES/install/setup_macos.sh"
   elif [ "$(uname)" == "Linux" ]; then
     echo "System configuration for Linux not supported at the moment."
   fi
-  success "System configured. Note that some of these changes require a logout/restart to take effect."
+  success "System configured. Some settings apply only after apps are relaunched or you log out."
 
   success "Setup complete!"
 }
