@@ -9,7 +9,7 @@ if [[ -n $(grep /zsh$ /etc/shells | tail -1) && "$SHELL" == */zsh ]]; then
 else
   # Install zsh and change the shell to zsh
   brew_install "zsh"
-  chsh -s $(which zsh)
+  chsh -s "$(command -v zsh)"
 fi
 
 # Install oh-my-zsh

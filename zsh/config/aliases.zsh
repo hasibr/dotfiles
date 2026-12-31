@@ -201,3 +201,24 @@ print_if_success() {
 }
 
 alias shfmt=format_shell_scripts
+
+#######################################
+# Lints the Shell (.sh) scripts tracked by the current Git repository with
+# ShellCheck (settings in the repo's .shellcheckrc, if any). Like
+# format_shell_scripts, files in submodules are left out.
+# Arguments:
+#   Extra shellcheck options (optional), e.g. -S warning
+# Returns:
+#   0 if there are no findings, non-zero otherwise.
+#######################################
+lint_shell_scripts() {
+  local files
+  files=(${(f)"$(git ls-files -- '*.sh')"}) || return 1
+  if (( ${#files} == 0 )); then
+    printf "No tracked *.sh files in %s\n" "$PWD"
+    return 0
+  fi
+  shellcheck "$@" "${files[@]}" && printf "No ShellCheck findings in %d files.\n" ${#files}
+}
+
+alias lint=lint_shell_scripts

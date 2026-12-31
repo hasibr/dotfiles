@@ -26,7 +26,8 @@ main() {
 
   # Set DOTFILES variable for the current shell session
   cd "$(dirname "$0")/.."
-  export DOTFILES=$(pwd -P)
+  DOTFILES=$(pwd -P)
+  export DOTFILES
 
   source "$DOTFILES/install/utils.sh"
   source "$DOTFILES/install/setup_prerequisites.sh"

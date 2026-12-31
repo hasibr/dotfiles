@@ -20,14 +20,14 @@ install_tools_in_root_directory() {
   skip_folders=("bin" "install" "scripts")
 
   # Find folders in dotfiles directory with a install.sh file (returns list of paths)
-  while read app_install_file_path; do
+  while read -r app_install_file_path; do
     # Extract substring from second-last "/" to last "/" to get folder name (app name)
     local folder_name
     folder_name="${app_install_file_path%/*}"
     folder_name="${folder_name##*/}"
 
     # If folder is in skip_folders array, skip this iteration
-    if [[ " ${skip_folders[@]} " =~ " ${folder_name} " ]]; then
+    if [[ " ${skip_folders[*]} " == *" ${folder_name} "* ]]; then
       continue
     fi
 

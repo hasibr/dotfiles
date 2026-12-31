@@ -44,9 +44,9 @@ link_file() {
 
     if [ "$overwrite_all" == "false" ] && [ "$backup_all" == "false" ] && [ "$skip_all" == "false" ]; then
 
-      # ignoring exit 1 from readlink in case where file already exists
-      # shellcheck disable=SC2155
-      local currentSrc="$(readlink $dst)"
+      # readlink exits 1 (prints nothing) if dst is a file, not a symlink
+      local currentSrc
+      currentSrc="$(readlink "$dst")"
 
       if [ "$currentSrc" == "$src" ]; then
 
@@ -57,7 +57,7 @@ link_file() {
 
         printf "\rFile already exists: %s. What would you like to do?\n\
         [s]kip, [S]kip all, [o]verwrite, [O]verwrite all, [b]ackup, [B]ackup all?: " "$dst"
-        read -n 1 action </dev/tty
+        read -r -n 1 action </dev/tty
 
         case "$action" in
           o)
@@ -114,27 +114,6 @@ link_file() {
 }
 
 #######################################
-# Prints the value of a property given its key and the property file to search
-# in. The property must be listed as key=value inside the file.
-# Arguments:
-#   The name of the property (key).
-#   The path to the property file.
-# Outputs:
-#   Writes the value of the property to stdout.
-# Returns:
-#   0, non-zero on error.
-#######################################
-print_prop_value() {
-  local prop_key
-  local prop_file
-  local prop_value
-  prop_key=$1
-  prop_file=$2
-  prop_value=$(eval echo "$(cat $prop_file | grep "$prop_key" | cut -d'=' -f2)")
-  echo $prop_value
-}
-
-#######################################
 # Configures each tool listed as folders in the root directory by creating
 # symbolic links between the configuration in the /config folder and the
 # appropriate config location on the system.
@@ -153,7 +132,7 @@ install_dotfiles() {
   local overwrite_all=false backup_all=false skip_all=false
 
   # Find folders in dotfiles directory with a links.prop file (returns list of paths)
-  find -H "$DOTFILES" -maxdepth 2 -name "$link_file_name" | while read app_symlink_prop_fpath; do
+  find -H "$DOTFILES" -maxdepth 2 -name "$link_file_name" | while read -r app_symlink_prop_fpath; do
     # Extract substring from second-last "/" to last "/" to get folder name (app name)
     local folder_name="${app_symlink_prop_fpath%/*}"
     folder_name="${folder_name##*/}"
@@ -181,7 +160,8 @@ install_dotfiles() {
       # the directory that the file will live in before creating the symlink.
       if ! directory_exists "$src"; then
         # Create the directory for the file
-        local dst_directory=$(dirname "$dst")
+        local dst_directory
+        dst_directory=$(dirname "$dst")
         mkdir -p "$dst_directory"
       fi
 
@@ -205,7 +185,7 @@ create_env_file() {
   if file_exists "$envfile"; then
     printf "%s file already exists, skipping creation.\n" "$envfile"
   else
-    echo "export DOTFILES=$DOTFILES" >$envfile
+    echo "export DOTFILES=$DOTFILES" >"$envfile"
     printf "Created file %s\n" "$envfile"
   fi
 }

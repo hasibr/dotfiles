@@ -28,6 +28,7 @@ brew "eza"              # ls replacement
 brew "fzf"              # Fuzzy finder
 brew "jq"               # JSON processor
 brew "ripgrep"          # Fast grep (used by Telescope in Neovim)
+brew "shellcheck"       # Shell script linter (`lint` alias)
 brew "shfmt"            # Shell formatter (format_shell_scripts / `shfmt` alias)
 brew "tree-sitter-cli"  # Parser generator used by Neovim
 brew "yq"               # YAML / JSON / XML processor

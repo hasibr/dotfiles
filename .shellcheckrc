@@ -1,0 +1,6 @@
+# ShellCheck settings for this repository (https://www.shellcheck.net)
+# Run: git ls-files '*.sh' | xargs shellcheck   (or the `lint` alias)
+
+# Follow `source "$(dirname "${BASH_SOURCE[0]}")/..."` to sibling scripts
+source-path=SCRIPTDIR
+external-sources=true

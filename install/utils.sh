@@ -86,9 +86,9 @@ file_exists() {
 #   0 if the package or cask was installed using Homebrew, 1 if it was not.
 #######################################
 is_installed_with_brew() {
-  if brew list $1 &>/dev/null; then
+  if brew list "$1" &>/dev/null; then
     true
-  elif brew list --cask $1 &>/dev/null; then
+  elif brew list --cask "$1" &>/dev/null; then
     true
   else
     false
@@ -107,7 +107,7 @@ brew_install() {
     printf "%s is already installed with Homebrew.\n" "$1"
   else
     printf "Installing %s with Homebrew.\n" "$1"
-    brew install $1
+    brew install "$1"
     printf "Installed %s with Homebrew.\n" "$1"
   fi
 }
@@ -122,7 +122,7 @@ brew_install() {
 brew_uninstall() {
   if is_installed_with_brew "$1"; then
     printf "Uninstalling %s with Homebrew.\n" "$1"
-    brew uninstall $1
+    brew uninstall "$1"
   else
     printf "%s is not installed using Homebrew.\n" "$1"
   fi
@@ -140,7 +140,7 @@ brew_install_cask() {
     printf "%s is already installed with Homebrew Cask.\n" "$1"
   else
     printf "Installing %s with Homebrew Cask.\n" "$1"
-    brew install --cask $1
+    brew install --cask "$1"
     printf "Installed %s with Homebrew Cask.\n" "$1"
   fi
 }
@@ -155,7 +155,7 @@ brew_install_cask() {
 brew_uninstall_cask() {
   if is_installed_with_brew "$1"; then
     printf "Uninstalling %s with Homebrew Cask.\n" "$1"
-    brew uninstall --cask $1
+    brew uninstall --cask "$1"
   else
     printf "%s is not installed using Homebrew Cask.\n" "$1"
   fi

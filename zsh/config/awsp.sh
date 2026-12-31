@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Wrapper for _awsp executable (https://github.com/johnnyopao/awsp)
 # Source in zshrc
 # Workaround for awsp crashing terminal when installed using nodeenv: https://github.com/johnnyopao/awsp/issues/5#issuecomment-1426644971

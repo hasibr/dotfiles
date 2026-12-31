@@ -120,8 +120,7 @@ set_finder_plist() {
 #######################################
 unhide_folder() {
   local dir=$1 use_sudo=$2
-  # shellcheck disable=SC2012
-  ls -ldO "$dir" | grep -q "hidden" || return
+  [[ "$(stat -f '%Sf' "$dir")" == *hidden* ]] || return
   if $dry_run; then
     printf "  would unhide %s\n" "$dir"
     changed=$((changed + 1))

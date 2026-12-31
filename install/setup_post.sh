@@ -16,13 +16,13 @@ run_post_setup_for_tools_in_root_directory() {
   local skip_folders=("bin" "install" "scripts")
 
   # Find folders in dotfiles directory with a post-setup.sh file (returns list of paths)
-  find -H "$DOTFILES" -maxdepth 2 -name "$post_setup_script" | while read app_post_setup_path; do
+  find -H "$DOTFILES" -maxdepth 2 -name "$post_setup_script" | while read -r app_post_setup_path; do
     # Extract substring from second-last "/" to last "/" to get folder name (app name)
     local folder_name="${app_post_setup_path%/*}"
     folder_name="${folder_name##*/}"
 
     # If folder is in skip_folders array, skip this iteration
-    if [[ " ${skip_folders[@]} " =~ " ${folder_name} " ]]; then
+    if [[ " ${skip_folders[*]} " == *" ${folder_name} "* ]]; then
       continue
     fi
 
