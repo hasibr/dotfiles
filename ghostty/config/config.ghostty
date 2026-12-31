@@ -1,0 +1,87 @@
+# Configuration for Ghostty (https://ghostty.org/docs/config/reference)
+#
+# Reload config: Command + Shift + ,
+# Show all options and defaults: ghostty +show-config --default --docs
+# Validate this file: ghostty +validate-config
+
+# ---------------------------------------------------------------------------
+# Theme
+# ---------------------------------------------------------------------------
+# Catppuccin color schemes (https://github.com/catppuccin/ghostty)
+# Themes are resolved from ~/.config/ghostty/themes (symlinked via links.prop).
+theme = catppuccin-mocha.conf
+# theme = catppuccin-macchiato.conf
+# theme = catppuccin-frappe.conf
+# theme = catppuccin-latte.conf
+# Follow macOS appearance:
+# theme = light:catppuccin-latte.conf,dark:catppuccin-mocha.conf
+
+# Draw bold text using the bright color variants.
+bold-is-bright = true
+
+# ---------------------------------------------------------------------------
+# Font
+# ---------------------------------------------------------------------------
+font-family = "JetBrainsMono Nerd Font"
+font-size = 15
+
+# ---------------------------------------------------------------------------
+# Cursor
+# ---------------------------------------------------------------------------
+# Values: block, bar, underline, block_hollow
+# (Cursor is rendered hollow when the window is unfocused by default.)
+cursor-style = block
+
+# ---------------------------------------------------------------------------
+# Environment / shell
+# ---------------------------------------------------------------------------
+# $TERM for child processes. Ghostty defaults to `xterm-ghostty`, which may not
+# be available on remote hosts (ssh), so use the widely supported value.
+term = xterm-256color
+
+# On macOS, Ghostty already launches the shell via `login`, so no explicit
+# `command` is needed.
+
+# ---------------------------------------------------------------------------
+# Scrolling
+# ---------------------------------------------------------------------------
+# Scrollback buffer size in bytes (not lines). ~10MB is the default.
+scrollback-limit = 10000000
+
+# ---------------------------------------------------------------------------
+# Selection
+# ---------------------------------------------------------------------------
+# Copy selected text to the clipboard automatically.
+copy-on-select = clipboard
+
+# ---------------------------------------------------------------------------
+# Window
+# ---------------------------------------------------------------------------
+# Hide the titlebar (similar to Alacritty's "buttonless" decorations).
+macos-titlebar-style = hidden
+background-opacity = 1.0
+
+# Initial window size in grid cells (columns / lines).
+window-width = 300
+window-height = 100
+
+# Padding around the terminal grid (points).
+window-padding-x = 10
+window-padding-y = 10
+
+# ---------------------------------------------------------------------------
+# Keybindings
+# ---------------------------------------------------------------------------
+# Font size (Command + 0 / + / -) and copy / paste (Command + C / V) are
+# Ghostty defaults, so they are not redefined here.
+
+# Delete word (Option + delete)
+keybind = alt+backspace=text:\x1b\x7f
+# Delete line (Command + delete)
+keybind = super+backspace=text:\x15
+# Move cursor one word left / right (Option + left / right)
+keybind = alt+left=esc:b
+keybind = alt+right=esc:f
+# Move cursor to Home / End (Command + left / right)
+keybind = super+left=text:\x1bOH
+keybind = super+right=text:\x1bOF

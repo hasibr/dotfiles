@@ -21,3 +21,7 @@
 [submodule "nvim/config"]
 	path = nvim/config
 	url = https://github.com/hasibr/nvchad-starter.git
+[submodule "ghostty/config/themes/catppuccin"]
+	path = ghostty/config/themes/catppuccin
+	url = https://github.com/catppuccin/ghostty.git
+	shallow = true
