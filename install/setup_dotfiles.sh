@@ -211,6 +211,27 @@ create_env_file() {
 }
 
 #######################################
+# Creates ~/.gitconfig.personal (the personal Git identity included by
+# ~/.gitconfig for personal repos) from the template in this repo. It is a copy,
+# not a symlink, so each machine can adjust it (e.g. which SSH key to use).
+# Globals:
+#   DOTFILES
+# Arguments:
+#   None
+# Returns:
+#   0 if the file exists or was created, non-zero on error.
+#######################################
+create_git_personal_config() {
+  local dst="$HOME/.gitconfig.personal"
+  if file_exists "$dst"; then
+    printf "%s file already exists, skipping creation.\n" "$dst"
+  else
+    cp "$DOTFILES/git/config/gitconfig.personal.template" "$dst"
+    printf "Created file %s\n" "$dst"
+  fi
+}
+
+#######################################
 # Sets up all dotfiles (tool configurations).
 # Arguments:
 #   None
@@ -220,4 +241,5 @@ create_env_file() {
 setup_dotfiles() {
   install_dotfiles
   create_env_file
+  create_git_personal_config
 }

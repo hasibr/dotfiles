@@ -29,3 +29,12 @@
 # override anything above.
 [include]
 	path = ~/.gitconfig.local
+
+# Personal identity for repos hosted under github.com/hasibr, wherever they are
+# cloned (so personal repos on the work laptop commit as personal). Must come
+# after the include above, so it overrides that machine's default identity.
+# ~/.gitconfig.personal is created from git/config/gitconfig.personal.template.
+[includeIf "hasconfig:remote.*.url:git@github.com:hasibr/**"]
+	path = ~/.gitconfig.personal
+[includeIf "hasconfig:remote.*.url:https://github.com/hasibr/**"]
+	path = ~/.gitconfig.personal

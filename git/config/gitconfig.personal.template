@@ -1,0 +1,12 @@
+# Personal Git identity, included by ~/.gitconfig for repos whose remote is
+# under github.com/hasibr (see the includeIf blocks in git/config/.gitconfig).
+#
+# Copied to ~/.gitconfig.personal by ./install/setup.sh if that file doesn't
+# exist. Edit the copy on each machine, not this template.
+[user]
+	email = hasibr.me@gmail.com
+
+# If this machine's default SSH key belongs to another GitHub account (e.g. a
+# work account), use the personal key for these repos:
+# [core]
+# 	sshCommand = ssh -i ~/.ssh/id_ed25519_personal -o IdentitiesOnly=yes
