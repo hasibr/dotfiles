@@ -18,19 +18,16 @@ source_if_exists () {
     fi
 }
 
-# Powerlevel10k prompt. To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-source_if_exists "$HOME/.p10k.zsh"
 # Custom ZSH configuration that will not be checked into source control
 source_if_exists "$HOME/.env.sh"
-# oh-my-zsh history
-source_if_exists "$DOTFILES/zsh/config/history.zsh"
+# History size (oh-my-zsh's lib/history.zsh keeps these, as they are above its minimums)
+HISTSIZE=50000
+SAVEHIST=100000
 # Git utility functions (e.g. pretty git log)
 source_if_exists "$DOTFILES/zsh/config/git.zsh"
 # fzf, command-line fuzzy finder
 # Set up fzf key bindings and fuzzy completion
 source <(fzf --zsh)
-source_if_exists "/usr/local/etc/profile.d/z.sh"
-source_if_exists "/opt/homebrew/etc/profile.d/z.sh"
 
 eval "$(zoxide init zsh)"
 
@@ -50,10 +47,15 @@ plugins=(
 	git
 	zsh-autosuggestions
 	zsh-syntax-highlighting
-    mise
+	mise # Runs `mise activate zsh` (loads tools and env vars) and sets up completions
 )
 
 source_if_exists "$ZSH/oh-my-zsh.sh"
+
+# oh-my-zsh turns on share_history; keep each session's history separate
+# (new commands are still written to the file immediately via inc_append_history).
+unsetopt share_history
+setopt inc_append_history
 
 # ---------- User configurations ----------
 
@@ -79,8 +81,8 @@ export PATH="$PATH:$HOME/.rd/bin"
 # Add dotnet tools directory to path
 export PATH="$PATH:$HOME/.dotnet/tools"
 # Add GOPATH to the path
-export PATH="$PATH:$(go env GOPATH)/bin"
-# Add postgresql@16 (psql) to path
+export PATH="$PATH:${GOPATH:-$HOME/go}/bin"
+# Add postgresql@17 (psql) to path
 export PATH="$PATH:/opt/homebrew/opt/postgresql@17/bin"
 export PATH="$PATH:$HOME/.local/bin"
 
@@ -91,11 +93,6 @@ export PATH="$PATH:$HOME/.local/bin"
 # For a full list of active aliases, run `alias`.
 source_if_exists "$DOTFILES/zsh/config/aliases.zsh"
 # -----
-
-# ----- Activate mise
-# Automatically load the mise context (tools and environment variables) in the
-# shell session.
-eval "$(mise activate zsh)"
 
 # ----- Section below is managed by other applications
 

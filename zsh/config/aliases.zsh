@@ -11,12 +11,11 @@
 # ALIASES ---------------------------------------------------------------------
 alias unmount_all_and_exit='unmount_all && exit'
 alias d=docker
-alias dc=docker-compose
+alias dc='docker compose'
 alias dkill="pgrep \"Docker\" | xargs kill -9"
-alias hcat='highlight -O ansi'
 
-alias vi='nvim -w ~/.vimlog "$@"'
-alias vim='nvim -w ~/.vimlog "$@"'
+alias vi=nvim
+alias vim=nvim
 
 # alias zn='vim $NOTES_DIR/$(date +"%Y%m%d%H%M.md")'
 
@@ -24,7 +23,7 @@ alias vim='nvim -w ~/.vimlog "$@"'
 alias ta='tmux attach -t'
 alias tks='tmux kill-session -t'
 
-# Aliases for exa - replacements for ls and la.
+# Aliases for eza - replacements for ls and la.
 # Tree view: lt <depth> (default is 1)
 if [ -x "$(command -v eza)" ]; then
     alias ls="eza --long --icons --all"
@@ -33,7 +32,7 @@ if [ -x "$(command -v eza)" ]; then
 fi
 alias c='clear'
 alias s='source ~/.zshrc'
-alias jj='pbpaste | jsonpp | pbcopy'
+alias jj='pbpaste | jq . | pbcopy'
 alias trim="awk '{\$1=\$1;print}'"
 
 # awsp - aws profile switcher: https://github.com/johnnyopao/awsp
@@ -54,12 +53,11 @@ alias gcp='git cherry-pick'
 alias gd='git diff -w'
 alias gds='git diff -w --staged'
 alias grs='git restore --staged'
-alias gst='git rev-parse --git-dir > /dev/null 2>&1 && git status || exa'
+alias gst='git rev-parse --git-dir > /dev/null 2>&1 && git status || eza'
 alias gu='git reset --soft HEAD~1'
 alias gpr='git remote prune origin'
 alias ff='gpr && git pull --ff-only'
-alias grd='git fetch origin && git rebase origin/master'
-alias gbb='git-switchbranch'
+alias grd='git fetch origin && git rebase origin/$(git_main_branch)'
 alias gbf='git branch | head -1 | xargs' # top branch
 alias gl=pretty_git_log
 alias gla=pretty_git_log_all
@@ -74,13 +72,10 @@ alias gcan='gc --amend --no-edit'
 alias gp="git push -u 2>&1 | tee >(cat) | grep \"pull/new\" | awk '{print \$2}' | xargs open"
 alias gpf='git push --force-with-lease'
 
-alias gbdd='git-branch-utils -d'
-alias gbuu='git-branch-utils -u'
-alias gbrr='git-branch-utils -r -b develop'
 alias gg='git branch | fzf | xargs git checkout'
 alias gup='git branch --set-upstream-to=origin/$(git-current-branch) $(git-current-branch)'
 
-alias gnext='git log --ancestry-path --format=%H ${commit}..master | tail -1 | xargs git checkout'
+alias gnext='git log --ancestry-path --format=%H HEAD..$(git_main_branch) | tail -1 | xargs git checkout'
 alias gprev='git checkout HEAD^'
 
 # FUNCTIONS -------------------------------------------------------------------
@@ -111,8 +106,8 @@ function unmount_all {
 
 mff ()
 {
-    local curr_branch=`git-current-branch`
-    gco master
+    local curr_branch=$(git-current-branch)
+    gco $(git_main_branch)
     ff
     gco $curr_branch
 }
@@ -153,18 +148,10 @@ hs () {
 # alias dp='displayplacer "id:83F2F7DC-590D-6294-B7FB-521754A2A693 res:3840x2160 hz:60 color_depth:8 scaling:off origin:(0,0) degree:0" "id:BD0804E4-6EAA-1C8D-1CFB-D6B734DE10A5 res:3840x2160 hz:60 color_depth:8 scaling:off origin:(3840,0) degree:0"'
 # alias mirror-displays='displayplacer "id:C3F5FA73-E883-4B6D-88B3-DA6D6A8192B3+7ECC0B33-A07B-46A6-AFB8-565FEFE68216 res:3840x2160 hz:60 color_depth:8 scaling:off origin:(0,0) degree:0"'
 
-copy-line () {
-  rg --line-number "${1:-.}" | sk --delimiter ':' --preview 'bat --color=always --highlight-line {2} {1}' | awk -F ':' '{print $3}' | sed 's/^\s+//' | pbcopy
-}
-
-open-at-line () {
-  vim $(rg --line-number "${1:-.}" | sk --delimiter ':' --preview 'bat --color=always --highlight-line {2} {1}' | awk -F ':' '{print "+"$2" "$1}')
-}
-
 #######################################
-# Formats all Shell (.sh) scripts in the current and subdirectories using shfmt.
-# Runs `shfmt` inside a Docker container and applies formatting according
-# to Google's Shell Style Guide.
+# Formats the Shell (.sh) scripts tracked by the current Git repository using
+# shfmt, according to Google's Shell Style Guide. Uses `git ls-files`, so files
+# inside submodules (vendored plugins) and untracked files are left alone.
 # Options used:
 # - `-i 2`: Indent with 2 spaces instead of tabs.
 # - `-ci`: Indent switch cases.
@@ -177,11 +164,14 @@ open-at-line () {
 #   0 if formatting succeeds, non-zero otherwise.
 #######################################
 format_shell_scripts() {
-  printf "Formatting *.sh files in directory (and sub-directories): %s\n..." "$PWD"
-  docker run --rm \
-    --platform linux/amd64 \
-    --volume="$PWD":"/work" \
-    tmknom/shfmt -i 2 -ci -w **/*.sh
+  local files
+  files=(${(f)"$(git ls-files -- '*.sh')"}) || return 1
+  if (( ${#files} == 0 )); then
+    printf "No tracked *.sh files in %s\n" "$PWD"
+    return 0
+  fi
+  printf "Formatting %d tracked *.sh files in %s\n..." ${#files} "$PWD"
+  command shfmt -i 2 -ci -w "${files[@]}"
   local exit_code=$?
   print_if_success $exit_code "Done." "Error formatting *.sh files."
 }
