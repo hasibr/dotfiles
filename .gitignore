@@ -24,3 +24,11 @@ k9s/config/*
 !k9s/config/config.yaml
 !k9s/config/skins/
 !k9s/config/skins/*
+
+# Ignore everything inside omniwm/config (generated type definitions and
+# bundled default shell), except for user settings and shell profile
+omniwm/config/*
+!omniwm/config/settings.luau
+!omniwm/config/shell/
+omniwm/config/shell/*
+!omniwm/config/shell/shell.luau
