@@ -14,6 +14,7 @@ similar experience across any machine.
 - [Installation](#installation)
 - [Footnotes](#footnotes)
   - [Local ZSH Config](#local-zsh-config)
+  - [Local Git Config](#local-git-config)
   - [Updating Submodules](#updating-submodules)
 
 ## Organization
@@ -128,3 +129,14 @@ rm -rf ~/.local/share/nvim \
 If there's customization you want ZSH to load on startup that is specific to
 this machine (stuff you don't want to commit into the repo), create `~/.env.sh`
 and put it in there. It will be loaded near the top of `.zshrc`.
+
+### Local Git Config
+
+Settings for this machine that shouldn't be committed, such as `user.email` or
+work-specific config, go in `~/.gitconfig.local`. The shared
+[`git/config/.gitconfig`](git/config/.gitconfig) includes it last, so it can
+override anything there. Git skips it if the file doesn't exist.
+
+```sh
+git config --file ~/.gitconfig.local user.email "you@example.com"
+```

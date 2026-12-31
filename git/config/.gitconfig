@@ -1,11 +1,18 @@
 [pull]
 	# Always rebase when pulling (git pull --rebase)
-    rebase = true
+	rebase = true
+[rebase]
+	# Stash uncommitted changes before a rebase and re-apply them afterwards
+	autoStash = true
+[push]
+	# `git push` on a new branch creates the remote branch and sets upstream
+	# (no need for `git push -u origin <branch>`)
+	autoSetupRemote = true
 [init]
 	# Always init a new Git repository with "main" as the default branch
-    defaultBranch = main
+	defaultBranch = main
 [core]
-	editor = vi
+	editor = nvim
 	excludesfile = ~/.gitignore_global
 [user]
 	name = Hasib Rahman
@@ -16,3 +23,9 @@
 [url "git@gitlab.com:"]
 	# Use ssh url instead of https url when accessing Gitlab repository
 	insteadOf = https://gitlab.com/
+
+# Machine-specific settings that are not checked in (e.g. user.email, work
+# credentials). Skipped if the file does not exist. Keep this last so it can
+# override anything above.
+[include]
+	path = ~/.gitconfig.local
